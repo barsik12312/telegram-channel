@@ -1,10 +1,11 @@
-"""Publish an approved draft to the Telegram channel.
+"""Publish an approved post to the Telegram channel.
 
-Reads a draft markdown file from data/drafts/, shows a preview, asks for explicit
-confirmation, and posts via Telethon (user account). Updates the draft's
+Reads a markdown file from posts/ (or data/drafts/), shows a preview, asks for
+explicit confirmation, and posts via Telethon (user account). Updates the file's
 front-matter on success: status -> published, plus published_at and message_id.
 
 Usage:
+    python scripts/publish.py --draft posts/2026-05-02_01_slug.md
     python scripts/publish.py --draft data/drafts/2026-05-02_01_slug.md
     python scripts/publish.py --draft <path> --yes      # skip interactive confirm
 """
