@@ -33,7 +33,8 @@
 │   ├── 04_draft_post.md
 │   └── 05_refine_post.md
 ├── scripts/                 ← Python-утилиты для сбора данных
-│   ├── fetch_channel.py     ← Telethon: посты канала → data/posts.jsonl
+│   ├── fetch_channel.py     ← Telethon: посты канала → data/posts.jsonl (нужен .env)
+│   ├── fetch_public.py      ← Fallback: публичная веб-версия → data/posts.jsonl (без .env)
 │   ├── parse_vault.py       ← Obsidian vault → data/vault.jsonl
 │   ├── stats_channel.py     ← числовая аналитика (без LLM)
 │   └── publish.py           ← (опц.) публикация драфта
@@ -56,7 +57,11 @@ pip install -r requirements.txt
 cp .env.example .env
 # Отредактировать: TG_API_ID, TG_API_HASH, TG_PHONE, OBSIDIAN_VAULT_PATH
 
-# 3. Дальше — открыть репо в Antigravity и попросить выполнить воркфлоу из GUIDE_FOR_AGENT.md
+# 3. (Опционально) Быстрый dry-run без Telethon-ключей:
+python scripts/fetch_public.py        # тянет публичные посты канала
+python scripts/stats_channel.py       # генерит data/stats.md
+
+# 4. Дальше — открыть репо в Antigravity и попросить выполнить воркфлоу из GUIDE_FOR_AGENT.md
 ```
 
 ## Быстрый старт (для AI-агента)
