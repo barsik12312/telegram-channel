@@ -1,0 +1,26 @@
+[project]
+name = "telegram-channel"
+version = "0.1.0"
+description = "Tooling for the @flow_questions Telegram channel: fetch, analyze, generate, publish."
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "telethon>=1.36,<2",
+    "PyYAML>=6.0,<7",
+    "python-dotenv>=1.0,<2",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle, pyflakes
+    "I",             # isort
+    "UP",            # pyupgrade
+    "B",             # bugbear
+]
+ignore = [
+    "E501",          # длинные строки — иногда осознанно
+]
