@@ -1,0 +1,3 @@
+# Этот файл нужен только чтобы папка data/ существовала в git.
+# Реальное содержимое data/ (posts.jsonl, vault.jsonl, drafts/) в git НЕ попадает,
+# см. корневой .gitignore.
