@@ -32,7 +32,7 @@ python scripts/stats_channel.py            # data/stats.md
 Пользователь: «Глянь vault, что там вообще есть, какие темы».
 
 ```bash
-python scripts/parse_vault.py              # data/vault.jsonl
+python scripts/parse_vault.py              # data/vault.jsonl + data/post_idea_candidates.md
 ```
 
 Затем: `prompts/02_extract_vault_themes.md` → `data/vault_themes.md`.
@@ -44,6 +44,8 @@ python scripts/parse_vault.py              # data/vault.jsonl
 - Заметки, которые **уже близки к посту** (минимальная доработка).
 - Темы, которые в vault есть, но в канале не освещены.
 
+**Тег `#post-idea`.** Если пользователь помечает заметку в Obsidian тегом `#post-idea` (в frontmatter `tags:` или инлайн в теле) — при `parse_vault.py` эта заметка попадает в `data/post_idea_candidates.md`. Если файл не пустой — это ручно отобранный пул кандидатов, с ними работаем в первую очередь в воркфлоу C.
+
 ---
 
 ## Воркфлоу C — «Дай 10 идей для постов»
@@ -51,6 +53,10 @@ python scripts/parse_vault.py              # data/vault.jsonl
 Пользователь: «Что писать-то? Дай идей».
 
 Предусловия: должны быть свежие `data/posts.jsonl`, `data/vault.jsonl`, `data/analytics.md`. Если нет — запусти A и B.
+
+Первым делом проверь `data/post_idea_candidates.md` — это вручную отмеченные пользователем заметки (тег `#post-idea`). Если файл не пустой — бери идеи оттуда в первую очередь (у них высокий сигнал: пользователь сам их пометил).
+
+Перед генерацией также прочитай `posts/_series.md` — чтобы не предложить идею, которая уже раскрыта в закрытой серии или повторяет «dormant»-тему. Серии со статусом `ongoing` — в приоритете.
 
 Затем: `prompts/03_generate_ideas.md` → `data/ideas.md`.
 
@@ -89,6 +95,8 @@ python scripts/parse_vault.py              # data/vault.jsonl
 3. Обнови **тот же** файл (не плоди новые), но добавь в yaml `revisions: N` и в секции «Заметки агента» дай diff на словах.
 4. Покажи новую версию пользователю.
 
+**Если правка = «хук слабый» / «первая строка не цепляет»** — не переписывай весь пост. Используй `prompts/06_hook_lab.md`: получи 5 вариантов хука, дай пользователю выбрать, подмени только первые 1–2 строки драфта.
+
 ---
 
 ## Воркфлоу F — «Запости одобренный драфт»
@@ -110,6 +118,7 @@ python scripts/publish.py --draft posts/2026-05-02_03_xxx.md
    - Обновит yaml: `status: published`, `published_at: <ts>`, `message_id: <id>`.
 
 5. Скажи пользователю message_id и линк на пост.
+6. **Обнови `posts/_series.md`** — если пост часть серии (в фронтматтере `related_post_id` не null), добавь его в соответствующую секцию реестра. Если это начало новой серии — добавь новую секцию со статусом `ongoing`. Поле `updated:` сверху файла — на сегодняшнюю дату.
 
 ---
 
@@ -134,7 +143,10 @@ python scripts/publish.py --draft posts/2026-05-02_03_xxx.md
 - Перед началом работы проверь свежесть `data/posts.jsonl`. Если старше 24ч — обнови.
 - Перед генерацией — обнови `data/vault.jsonl` (vault обычно меняется чаще, чем канал).
 - После публикации — обнови `data/posts.jsonl` (новый пост попадёт в outliers/анализ).
+- После публикации — обнови `posts/_series.md` вручную (см. воркфлоу F.6).
 - Раз в неделю — пересмотри `data/ideas.md`, удали устаревшие.
+- Раз в 1–2 недели — запускай `python scripts/stats_channel.py`, смотри обновлённый `data/tag_stats.md` — какие темы растут по охвату.
+- После обновления vault и запуска `parse_vault.py` — проверь `data/post_idea_candidates.md` на новые кандидаты.
 
 ---
 

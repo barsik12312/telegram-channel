@@ -42,21 +42,26 @@
 │   ├── 02_extract_vault_themes.md
 │   ├── 03_generate_ideas.md
 │   ├── 04_draft_post.md
-│   └── 05_refine_post.md
+│   ├── 05_refine_post.md
+│   └── 06_hook_lab.md         ← конструктор хуков (5 вариантов первой строки)
 ├── scripts/                 ← утилиты для сбора данных (БЕЗ LLM, чистый Python)
 │   ├── fetch_channel.py
 │   ├── fetch_public.py      ← fallback без TG-ключей (см. §6.5)
-│   ├── parse_vault.py
-│   ├── stats_channel.py
+│   ├── parse_vault.py       ← + выделяет заметки с тегом #post-idea
+│   ├── stats_channel.py     ← + аналитика по тегам из posts/
 │   └── publish.py
 ├── posts/                   ← ФИНАЛЬНЫЕ согласованные посты (коммитятся)
 │   ├── README.md
+│   ├── _series.md           ← реестр серий (ongoing/dormant/finished)
 │   └── <date>_NN_<slug>.md
 └── data/                    ← рабочие артефакты, gitignored
     ├── posts.jsonl
     ├── vault.jsonl
     ├── analytics.md
     ├── ideas.md
+    ├── post_idea_candidates.md ← заметки ваулта с тегом #post-idea
+    ├── stats.md             ← числовая аналитика канала
+    ├── tag_stats.md         ← аналитика по тегам из posts/
     └── drafts/              ← рабочие черновики на ревью (НЕ коммитятся)
 ```
 
@@ -64,6 +69,9 @@
 
 - **`data/drafts/`** — твоё рабочее пространство. Сюда сохраняешь только что сгенерированный драфт. Файлы здесь не коммитятся.
 - **`posts/`** — финальные, согласованные с пользователем посты. Сюда переезжает драфт после ревью (или сразу — если пользователь сам пишет пост и просит сохранить). Это git-versioned: видно историю правок, удобно для контекста в будущих сессиях.
+- **`posts/_series.md`** — реестр серий. Перед генерацией нового поста в серии или вопросе «продолжить X» — читай его: видно что в работе (`ongoing`), что на паузе (`dormant`), что закрыто (`finished`).
+- **`data/post_idea_candidates.md`** — авто-выгрузка из vault: все заметки с тегом `#post-idea` попадают сюда при запуске `parse_vault.py`. Это вход для промпта 03 (`generate_ideas`).
+- **`data/tag_stats.md`** — аналитика по тегам из фронтматтера `posts/<file>.md` (появляется при `stats_channel.py`). Показывает, какие темы реально растут по охвату.
 
 ---
 
@@ -142,6 +150,7 @@
 | «Дай 10 идей для постов» | оба + аналитика | `03_generate_ideas.md` |
 | «Напиши пост по идее N» | + `CHANNEL_VOICE.md` | `04_draft_post.md` |
 | «Поправь этот драфт» | — | `05_refine_post.md` |
+| «Дай 5 вариантов хука» / «Начало слабое» | — | `06_hook_lab.md` |
 | «Запости одобренный драфт» | `publish.py --draft <path>` | — |
 
 Расширенные сценарии — в [`GUIDE_FOR_AGENT.md`](GUIDE_FOR_AGENT.md).
