@@ -1,0 +1,32 @@
+# Secrets / local config
+.env
+.env.local
+.env.*.local
+
+# Telethon sessions (содержат auth-токены!)
+*.session
+*.session-journal
+
+# Pipeline data — личные посты, заметки vault, драфты.
+# Эти файлы НИКОГДА не должны попадать в git.
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,30 @@
+# Telegram-channel pipeline config.
+#
+# This file is committed. Personal paths and secrets go to .env (which is NOT committed).
+
+# Канал, с которым работаем.
+channel: "@flow_questions"
+
+# Путь к Obsidian-vault.
+# Можно задать здесь, но лучше — в .env (OBSIDIAN_VAULT_PATH), чтобы не светить локальный путь в git.
+# vault_path: "C:/Obsidian/New-Life"
+
+# Целевая частота публикаций (постов в неделю).
+# Используется агентом для гипотез и расписания.
+posting_freq_per_week: 3
+
+# Темы, которые тебе самому интересно освещать в канале.
+# Агент использует их как фильтр / приоритет при генерации идей.
+topics:
+  - flow
+  - questions
+  - reflection
+  - thinking
+  - decisions
+
+# Длины постов (в знаках) — гайдлайн для агента.
+# Реальные значения должны быть обновлены после первой аналитики.
+length:
+  short:  [200, 500]
+  medium: [500, 1500]
+  long:   [1500, 3500]
