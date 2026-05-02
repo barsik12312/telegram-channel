@@ -38,12 +38,15 @@
 │   ├── parse_vault.py       ← Obsidian vault → data/vault.jsonl
 │   ├── stats_channel.py     ← числовая аналитика (без LLM)
 │   └── publish.py           ← (опц.) публикация драфта
-└── data/                    ← артефакты (gitignored)
+├── posts/                   ← финальные/согласованные посты (КОММИТИТСЯ)
+│   ├── README.md            ← конвенция именования + workflow
+│   └── 2026-05-02_01_*.md   ← по одному файлу на пост, с YAML-frontmatter
+└── data/                    ← рабочие артефакты (gitignored)
     ├── posts.jsonl
     ├── vault.jsonl
     ├── analytics.md
     ├── ideas.md
-    └── drafts/
+    └── drafts/              ← черновики на ревью (НЕ коммитятся)
         └── 2026-05-02_NN.md
 ```
 

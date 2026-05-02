@@ -74,26 +74,7 @@ python scripts/parse_vault.py              # data/vault.jsonl
 3. Прочитай 5–10 топ-постов из `data/posts.jsonl` (отсортируй по просмотрам).
 4. Если идея ссылается на заметку vault — открой её через `data/vault.jsonl`.
 5. Прочитай `prompts/04_draft_post.md`, исполни.
-6. Сохрани в `data/drafts/<YYYY-MM-DD>_NN_<slug>.md`. Формат файла:
-
-```md
----
-idea: 3
-title: <заголовок>
-length_chars: 1234
-created: 2026-05-02
-status: draft
----
-
-<сам текст поста>
-
----
-
-## Заметки агента (НЕ публикуется)
-
-- Почему такой ракурс
-- Какие альтернативы рассматривал
-```
+6. Сохрани в `data/drafts/<YYYY-MM-DD>_NN_<slug>.md` (рабочее пространство, gitignored). Когда пользователь одобрит — переедет в `posts/` (см. `posts/README.md`). Формат файла — см. `prompts/04_draft_post.md` (frontmatter совпадает с `posts/`).
 
 7. Покажи пользователю **только сам текст поста** (без yaml и без секции «Заметки агента»). Спроси: ок? правки? публикуем?
 
@@ -114,20 +95,21 @@ status: draft
 
 Пользователь: «Окей, постим N».
 
-1. Убедись, что в yaml `status: draft`. Если `status: published` — стоп, уже запощено.
-2. Запусти:
+1. Перенеси файл из `data/drafts/<...>.md` в `posts/<...>.md` (имя то же).
+2. Убедись, что в yaml `status: draft`. Если `status: published` — стоп, уже запощено.
+3. Запусти:
 
 ```bash
-python scripts/publish.py --draft data/drafts/2026-05-02_03_xxx.md
+python scripts/publish.py --draft posts/2026-05-02_03_xxx.md
 ```
 
-3. Скрипт сделает:
+4. Скрипт сделает:
    - Покажет превью текста.
    - Спросит подтверждение (`y/N`).
    - Запостит через Telethon.
    - Обновит yaml: `status: published`, `published_at: <ts>`, `message_id: <id>`.
 
-4. Скажи пользователю message_id и линк на пост.
+5. Скажи пользователю message_id и линк на пост.
 
 ---
 
@@ -136,7 +118,7 @@ python scripts/publish.py --draft data/drafts/2026-05-02_03_xxx.md
 Пользователь: «Что у нас за неделю?».
 
 1. Запусти A (анализ канала) на постах за последние 7 дней.
-2. Возьми из `data/drafts/` все посты со `status: published, published_at >= now-7d`.
+2. Возьми из `posts/` все посты со `status: published, published_at >= now-7d`.
 3. Считай:
    - Сколько опубликовано.
    - Средний охват / реакции / комментарии.
